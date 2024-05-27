@@ -1,0 +1,13 @@
+# Binaries
+config-syncer
+
+# Go related
+*.exe
+*.test
+*.out
+
+# Dependency directories
+vendor/
+
+# Go module files
+go.sum
