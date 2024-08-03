@@ -1,0 +1,4 @@
+github.com/spf13/viper v1.12.0 h1:kX6pXoCj0el4r8DuMs23DY1NlW3H8coBrSP1N1gT4d0=
+github.com/spf13/viper v1.12.0/go.mod h1:ioQgxc3EDrP23bMhaz1QeSA3mZxQ+6bSm2Da3C0A1Jw=
+gopkg.in/yaml.v3 v3.0.1 h1:0efs1lWU4vF3dU3sS10Q9Y86lLavYlA9C1wKipZ16Ww=
+gopkg.in/yaml.v3 v3.0.1/go.mod h1:K4uyk7z7BCEPOKR+7yC2J9+8XKQEVKM0Tt0x+Tf475w=
