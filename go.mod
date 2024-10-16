@@ -1,8 +1,11 @@
-module config-syncer
+module github.com/example/config-syncer
 
 require (
 	github.com/spf13/viper v1.12.0
-	gopkg.in/yaml.v3 v3.0.1
+	golang.org/x/sync v0.1.0
 )
 
-go 1.18
+require (
+	github.com/fsnotify/fsnotify v1.5.1 // indirect
+	github.com/hashicorp/hcl v1.0.0 // indirect
+)

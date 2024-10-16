@@ -1,4 +1,8 @@
-github.com/spf13/viper v1.12.0 h1:kX6pXoCj0el4r8DuMs23DY1NlW3H8coBrSP1N1gT4d0=
-github.com/spf13/viper v1.12.0/go.mod h1:ioQgxc3EDrP23bMhaz1QeSA3mZxQ+6bSm2Da3C0A1Jw=
-gopkg.in/yaml.v3 v3.0.1 h1:0efs1lWU4vF3dU3sS10Q9Y86lLavYlA9C1wKipZ16Ww=
-gopkg.in/yaml.v3 v3.0.1/go.mod h1:K4uyk7z7BCEPOKR+7yC2J9+8XKQEVKM0Tt0x+Tf475w=
+github.com/fsnotify/fsnotify v1.5.1 h1:mZ3MeC1RwuntG7XwQijrT9l0cimQlWaAZw1F6l3hipKE=
+github.com/fsnotify/fsnotify v1.5.1/go.mod h1:Tz8Ad9l9T7E5c0nrgwFUXWWOI2HjSMaityVsM6F2lS8=
+github.com/hashicorp/hcl v1.0.0 h1:0Anlzjpi4vEasTeNFn2mLJgTSwt6LsgLEmTnu66kvDyI=
+github.com/hashicorp/hcl v1.0.0/go.mod h1:lX9QhWN4577JnbDuTIOTk92p4l2oMMpZ3qCCsj+4fv0=
+github.com/spf13/viper v1.12.0 h1:C4J0N+HdWb2UoG3O3RFop79jAIR2ZsSpZQ6JVFujMMQQ=
+github.com/spf13/viper v1.12.0/go.mod h1:tJNUlXX2Jna3j+xMlxiQ5L0qw6i9KJs3L8LoK8+8x4Bc=
+golang.org/x/sync v0.1.0 h1:ws9LwCb3fYl9gBLmo/IlqaQqX9/L0ywoRnOjL+4oXng=
+golang.org/x/sync v0.1.0/go.mod h1:RxMgew5zoQJBUOkK6m6W7JHVfG8gJVKxg1F4c2iz2FU=
