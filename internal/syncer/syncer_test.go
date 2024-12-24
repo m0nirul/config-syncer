@@ -1,12 +1,18 @@
 package syncer
 
 import (
-    "testing"
+	"context"
+	"testing"
+
+	"github.com/user/config-syncer/internal/config"
 )
 
-func TestNewSyncer(t *testing.T) {
-    syncer := NewSyncer()
-    if syncer == nil {
-        t.Errorf("expected syncer to not be nil")
-    }
+func TestSyncerSync(t *testing.T) {
+	t.Run("nil config", func(t *testing.T) {
+		s := &Syncer{config: nil}
+		err := s.Sync(context.Background())
+		if err == nil {
+			t.Errorf("expected error, got nil")
+		}
+	})
 }

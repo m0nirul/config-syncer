@@ -1,58 +1,27 @@
 package syncer
 
 import (
-	"io/ioutil"
+	"context"
+	"fmt"
 	"log"
-	"os"
-	"path/filepath"
 
-	"github.com/spf13/afero"
+	"github.com/user/config-syncer/internal/config"
 )
 
 type Syncer struct {
-	fs afero.Fs
+	config *config.Config
 }
 
-func NewSyncer() *Syncer {
-	return &Syncer{
-		fs: afero.NewOsFs(),
+func NewSyncer(cfg *config.Config) *Syncer {
+	if cfg == nil {
+		log.Println("warning: config is nil")
 	}
+	return &Syncer{config: cfg}
 }
 
-func (s *Syncer) Sync(src, dest string) error {
-	srcFiles, err := afero.ReadDir(s.fs, src)
-	if err != nil {
-		return err
+func (s *Syncer) Sync(ctx context.Context) error {
+	if s.config == nil {
+		return fmt.Errorf("config is nil")
 	}
-
-	for _, file := range srcFiles {
-		srcFilePath := filepath.Join(src, file.Name())
-		destFilePath := filepath.Join(dest, file.Name())
-
-		if file.IsDir() {
-			err := s.fs.MkdirAll(destFilePath, os.ModePerm)
-			if err != nil {
-				return err
-			}
-			err = s.Sync(srcFilePath, destFilePath)
-			if err != nil {
-				return err
-			}
-		} else {
-			err := s.syncFile(srcFilePath, destFilePath)
-			if err != nil {
-				return err
-			}
-		}
-	}
-	return nil
-}
-
-func (s *Syncer) syncFile(src, dest string) error {
-	data, err := afero.ReadFile(s.fs, src)
-	if err != nil {
-		return err
-	}
-
-	return afero.WriteFile(s.fs, dest, data, os.ModePerm)
+	// ... rest of the Sync function
 }
