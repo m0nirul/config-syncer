@@ -1,20 +1,22 @@
 package config
 
 import (
-	"encoding/json"
-	"os"
+    "errors"
+    "path/filepath"
 )
 
 type Config struct {
-	Files []string `json:"files"`
+    FileFormat string
 }
 
-func LoadConfig(path string) (*Config, error) {
-	data, err := os.ReadFile(path)
-	if err != nil {
-		return nil, err
-	}
-	var cfg Config
-	err = json.Unmarshal(data, &cfg)
-	return &cfg, err
+func DetectFileFormat(filename string) (string, error) {
+    ext := filepath.Ext(filename)
+    switch ext {
+    case ".json":
+        return "json", nil
+    case ".yaml", ".yml":
+        return "yaml", nil
+    default:
+        return "", errors.New("unsupported file format")
+    }
 }
