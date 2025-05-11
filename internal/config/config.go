@@ -1,22 +1,26 @@
 package config
 
 import (
-    "errors"
-    "path/filepath"
+	"encoding/json"
+	"gopkg.in/yaml.v3"
 )
 
 type Config struct {
-    FileFormat string
+	Files []File `json:"files" yaml:"files"`
 }
 
-func DetectFileFormat(filename string) (string, error) {
-    ext := filepath.Ext(filename)
-    switch ext {
-    case ".json":
-        return "json", nil
-    case ".yaml", ".yml":
-        return "yaml", nil
-    default:
-        return "", errors.New("unsupported file format")
-    }
+type File struct {
+	Source      string `json:"source" yaml:"source"`
+	Destination string `json:"destination" yaml:"destination"`
+}
+
+func (c *Config) Unmarshal(data []byte, format string) error {
+	switch format {
+	case "json":
+		return json.Unmarshal(data, c)
+	case "yaml":
+		return yaml.Unmarshal(data, c)
+	default:
+		return fmt.Errorf("unsupported format: %s", format)
+	}
 }
