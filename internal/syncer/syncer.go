@@ -3,24 +3,44 @@ package syncer
 import (
 	"context"
 	"fmt"
-	"log"
+	"io/ioutil"
+	"os"
+	"path/filepath"
 
-	"config-syncer/internal/config"
+	"github.com/user/config-syncer/internal/config"
 )
 
 type Syncer struct {
 	config *config.Config
-	dryRun bool
 }
 
-func NewSyncer(cfg *config.Config, dryRun bool) *Syncer {
-	return &Syncer{config: cfg, dryRun: dryRun}
+func NewSyncer(cfg *config.Config) *Syncer {
+	return &Syncer{config: cfg}
 }
 
-func (s *Syncer) Sync(ctx context.Context) error {
-	if s.dryRun {
-		log.Println("Dry-run mode: Not making any changes")
+func (s *Syncer) Sync(ctx context.Context, src, dst string) error {
+	files, err := ioutil.ReadDir(src)
+	if err != nil {
+		return fmt.Errorf("failed to read source directory: %w", err)
 	}
-	// TO DO: implement file synchronization logic
+
+	for _, file := range files {
+		if file.IsDir() {
+			continue
+		}
+
+		srcFile := filepath.Join(src, file.Name())
+		dstFile := filepath.Join(dst, file.Name())
+
+		data, err := ioutil.ReadFile(srcFile)
+		if err != nil {
+			return fmt.Errorf("failed to read source file: %w", err)
+		}
+
+		if err := ioutil.WriteFile(dstFile, data, 0644); err != nil {
+			return fmt.Errorf("failed to write destination file: %w", err)
+		}
+	}
+
 	return nil
 }

@@ -2,27 +2,35 @@ package syncer
 
 import (
 	"context"
+	"io/ioutil"
+	"os"
+	"path/filepath"
 	"testing"
 
-	"config-syncer/internal/config"
+	"github.com/user/config-syncer/internal/config"
 )
 
 func TestSyncer_Sync(t *testing.T) {
-	tests := []struct {
-		name   string
-		dryRun bool
-	}{
-		{"dry-run mode", true},
-		{"normal mode", false},
+	tmpDir, err := ioutil.TempDir("", "syncer-test")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer os.RemoveAll(tmpDir)
+
+	srcDir := filepath.Join(tmpDir, "src")
+	if err := os.Mkdir(srcDir, 0755); err != nil {
+		t.Fatal(err)
 	}
 
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			cfg := &config.Config{}
-			s := NewSyncer(cfg, tt.dryRun)
-			if err := s.Sync(context.Background()); err != nil {
-				t.Errorf("Sync() error = %v", err)
-			}
-		})
+	dstDir := filepath.Join(tmpDir, "dst")
+	if err := os.Mkdir(dstDir, 0755); err != nil {
+		t.Fatal(err)
+	}
+
+	cfg := &config.Config{}
+	syncer := NewSyncer(cfg)
+
+	if err := syncer.Sync(context.Background(), srcDir, dstDir); err != nil {
+		t.Errorf("Sync() error = %v", err)
 	}
 }
