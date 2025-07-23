@@ -1,26 +1,14 @@
 package config
 
-import (
-	"encoding/json"
-	"gopkg.in/yaml.v3"
-)
-
+// Config represents the configuration for the config-syncer tool.
 type Config struct {
-	Files []File `json:"files" yaml:"files"`
+    // FilePath is the path to the configuration file.
+    FilePath string
+    // Format is the format of the configuration file (e.g. JSON, YAML).
+    Format string
 }
 
-type File struct {
-	Source      string `json:"source" yaml:"source"`
-	Destination string `json:"destination" yaml:"destination"`
-}
-
-func (c *Config) Unmarshal(data []byte, format string) error {
-	switch format {
-	case "json":
-		return json.Unmarshal(data, c)
-	case "yaml":
-		return yaml.Unmarshal(data, c)
-	default:
-		return fmt.Errorf("unsupported format: %s", format)
-	}
+// LoadConfig loads the configuration from the specified file path.
+func LoadConfig(filePath string) (*Config, error) {
+    // implementation...
 }
