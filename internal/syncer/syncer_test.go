@@ -1,13 +1,12 @@
 package syncer
 
 import (
-	"context"
 	"io/ioutil"
 	"os"
 	"path/filepath"
 	"testing"
 
-	"github.com/user/config-syncer/internal/config"
+	"github.com/config-syncer/config-syncer/internal/config"
 )
 
 func TestSyncer_Sync(t *testing.T) {
@@ -17,20 +16,34 @@ func TestSyncer_Sync(t *testing.T) {
 	}
 	defer os.RemoveAll(tmpDir)
 
-	srcDir := filepath.Join(tmpDir, "src")
-	if err := os.Mkdir(srcDir, 0755); err != nil {
+	sourceFile := filepath.Join(tmpDir, "source.txt")
+	sourceContent := []byte("test content")
+	err = ioutil.WriteFile(sourceFile, sourceContent, 0644)
+	if err != nil {
 		t.Fatal(err)
 	}
 
-	dstDir := filepath.Join(tmpDir, "dst")
-	if err := os.Mkdir(dstDir, 0755); err != nil {
+	destDir := filepath.Join(tmpDir, "dest")
+	destFile := filepath.Join(destDir, "dest.txt")
+
+	cfg := config.Config{
+		Files: []config.File{
+			{
+				Source:        sourceFile,
+				Destinations: []string{destFile},
+			},
+		},
+	}
+
+	syncer := NewSyncer(cfg, true)
+	err = syncer.Sync()
+	if err != nil {
 		t.Fatal(err)
 	}
 
-	cfg := &config.Config{}
-	syncer := NewSyncer(cfg)
-
-	if err := syncer.Sync(context.Background(), srcDir, dstDir); err != nil {
-		t.Errorf("Sync() error = %v", err)
+	// Check that dest file was not created in dry-run mode
+	_, err = os.Stat(destFile)
+	if !os.IsNotExist(err) {
+		t.Errorf("expected dest file to not exist, got err %v", err)
 	}
 }
